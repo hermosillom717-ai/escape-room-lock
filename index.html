@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuarto de Escape</title>
+<style>
+:root {
+  --gold: #e8bd60;
+  --dark: #191a20;
+  --panel: #252630;
+  --muted: #c0bfca;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background:
+    radial-gradient(ellipse at top, #38334a 0%, transparent 65%),
+    var(--dark);
+  color: #fff;
+  font-family: Georgia, serif;
+}
+main { width: 100%; max-width: 620px; }
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+  color: var(--gold);
+  font: 11px system-ui, sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.panel {
+  background: var(--panel);
+  border: 1px solid #494755;
+  border-radius: 18px;
+  padding: clamp(24px, 6vw, 44px);
+  text-align: center;
+  box-shadow: 0 20px 60px #0006;
+}
+[hidden] { display: none !important; }
+.eyebrow {
+  color: var(--gold);
+  font: 600 11px system-ui, sans-serif;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+h1 {
+  font-size: clamp(27px, 6vw, 39px);
+  line-height: 1.25;
+  margin: 18px 0;
+}
+p { font-size: 16px; line-height: 1.7; }
+.muted { color: var(--muted); }
+.hint {
+  color: #d4c9a8;
+  font-style: italic;
+  margin: 22px 0;
+}
+.btn {
+  display: inline-block;
+  border: 0;
+  border-radius: 9px;
+  background: var(--gold);
+  color: #21190c;
+  padding: 14px 25px;
+  font: bold 15px system-ui, sans-serif;
+  cursor: pointer;
+  transition: .2s;
+}
+.btn:hover { background: #f5d58b; transform: translateY(-1px); }
+form { margin-top: 24px; }
+label {
+  display: block;
+  font: 13px system-ui, sans-serif;
+  color: var(--muted);
+}
+input {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+  padding: 15px;
+  background: #171820;
+  color: white;
+  border: 1px solid #656170;
+  border-radius: 9px;
+  font: 16px system-ui, sans-serif;
+  text-align: center;
+}
+input:focus { outline: 2px solid var(--gold); }
+.error {
+  color: #ff7777;
+  min-height: 23px;
+  font: 600 14px system-ui, sans-serif;
+  margin-bottom: 12px;
+}
+.progress {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin-bottom: 24px;
+}
+.dot {
+  width: 9px;
+  height: 9px;
+  background: #55535e;
+  border-radius: 50%;
+}
+.dot.active { background: var(--gold); }
+.art {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  background: white;
+  margin: 25px auto;
+}
+.tile {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: clamp(16px, 4vw, 29px);
+  font-weight: bold;
+}
+.am { grid-column: 1; grid-row: 1; background: #ffdf58; color: black; }
+.mo { grid-column: 3; grid-row: 1; background: #8950f5; color: white; }
+.v  { grid-column: 5; grid-row: 1; background: #286218; color: white; }
+.az { grid-column: 2; grid-row: 2; background: #38b0ef; color: black; }
+.na { grid-column: 4; grid-row: 2; background: #ff741c; color: black; }
+.r  { grid-column: 6; grid-row: 2; background: #d40000; color: white; }
+.audio {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 16px 30px;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  text-decoration: none;
+  font: bold 17px system-ui, sans-serif;
+}
+.audio:hover { background: #e8bd601c; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <span>Escape Room · Digital Lock</span>
+  <span id="stepLabel">Inicio</span>
+</header>
+
+<div class="progress" aria-label="Progreso">
+  <span class="dot active"></span>
+  <span class="dot"></span>
+  <span class="dot"></span>
+</div>
+
+<section id="welcome" class="panel">
+  <div style="font-size:55px">🔐</div>
+  <div class="eyebrow">La aventura comienza</div>
+  <h1>Bienvenidos al cuarto de escape</h1>
+  <p class="muted">
+    Para escapar, tendrán que resolver los acertijos
+    y descubrir las claves secretas.
+  </p>
+  <button class="btn" onclick="showScreen('question1')">
+    Siguiente →
+  </button>
+</section>
+
+<section id="question1" class="panel" hidden>
+  <div class="eyebrow">Primer desafío · Cerradura 01</div>
+  <h1>¿Qué es la imagen en 3D?</h1>
+  <p class="hint">
+    Pista: cruza los ojos y sigue mirando muy,
+    muy de cerca hasta que aparezca la imagen.
+  </p>
+  <form onsubmit="checkFirst(event)">
+    <label for="answer1">Introduce la contraseña</label>
+    <input id="answer1" type="text"
+      placeholder="Escribe tu respuesta" autocomplete="off" required>
+    <div id="error1" class="error" role="alert"></div>
+    <button class="btn" type="submit">Desbloquear</button>
+  </form>
+</section>
+
+<section id="question2" class="panel" hidden>
+  <div class="eyebrow">Segundo desafío · Cerradura 02</div>
+  <h1>¿Qué fue el orden?</h1>
+
+  <div class="art" role="img"
+    aria-label="Imagen de seis cuadros de colores con las letras Am, Mo, V, Az, Na y R">
+    <div class="tile am">Am</div>
+    <div class="tile mo">Mo</div>
+    <div class="tile v">V</div>
+    <div class="tile az">Az</div>
+    <div class="tile na">Na</div>
+    <div class="tile r">R</div>
+  </div>
+
+  <p class="hint">Ejemplo: Am, Az, Mo, Na, V, R...</p>
+
+  <form onsubmit="checkSecond(event)">
+    <label for="answer2">Introduce el orden correcto</label>
+    <input id="answer2" type="text"
+      placeholder="Ej. Am, Az, Mo, Na..." autocomplete="off" required>
+    <div id="error2" class="error" role="alert"></div>
+    <button class="btn" type="submit">Desbloquear</button>
+  </form>
+</section>
+
+<section id="finish" class="panel" hidden>
+  <div style="font-size:60px">🔓</div>
+  <div class="eyebrow">Último paso</div>
+  <h1>¡Lo lograron!</h1>
+  <p class="muted">
+    Han superado los desafíos. Escuchen el siguiente mensaje.
+  </p>
+  <a class="audio"
+    href="https://drive.google.com/file/d/1411aO1ce8GTQkNPDxrR6gZ4aN6bFi4F8/view?usp=sharing"
+    target="_blank" rel="noopener noreferrer">
+    ♫ Escúchame
+  </a>
+  <p class="muted" style="font-size:13px">Gracias por jugar.</p>
+</section>
+</main>
+
+<script>
+const screens = ['welcome', 'question1', 'question2', 'finish'];
+const labels = ['Inicio', 'Desafío 1 de 2', 'Desafío 2 de 2', '¡Desbloqueado!'];
+
+function showScreen(id) {
+  screens.forEach(screen => {
+    document.getElementById(screen).hidden = screen !== id;
+  });
+
+  const index = screens.indexOf(id);
+  document.getElementById('stepLabel').textContent = labels[index];
+
+  document.querySelectorAll('.dot').forEach((dot, i) => {
+    dot.classList.toggle('active', i < index);
+  });
+
+  const input = document.querySelector('#' + id + ' input');
+  if (input) input.focus();
+}
+
+function checkFirst(event) {
+  event.preventDefault();
+
+  const answer = document.getElementById('answer1')
+    .value.trim().toLocaleLowerCase('es');
+
+  if (answer === 'mariposa') {
+    document.getElementById('error1').textContent = '';
+    showScreen('question2');
+  } else {
+    document.getElementById('error1').textContent =
+      'Incorrecto, intente de nuevo';
+  }
+}
+
+function normalize(value) {
+  return value.toLocaleLowerCase('es')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[\s,]+/g, '');
+}
+
+function checkSecond(event) {
+  event.preventDefault();
+
+  const answer = normalize(
+    document.getElementById('answer2').value
+  );
+
+  const correct = normalize('V, Mo, Az, V, R, Am, Na, Az');
+
+  if (answer === correct) {
+    document.getElementById('error2').textContent = '';
+    showScreen('finish');
+  } else {
+    document.getElementById('error2').textContent =
+      'Incorrecto, intente de nuevo';
+  }
+}
+</script>
+</body>
+</html>
